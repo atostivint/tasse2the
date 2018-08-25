@@ -22,6 +22,7 @@ FALLBACK_REPROMPT = "En qui puis-je vous aider ?"
 ASKTEMPANDTIME_MESSAGE = "Pour le {}, il vous faut chauffer de l'eau à {} puis laisser infuser {}."
 ASKTEMPANDTIME_CARDTITLE = "Teatime - Préparation de {}"
 ASKTEMPANDTIME_CARDCONTENT = "La préparation de {} demande de chauffer de l'eau à {} puis de faire infuser pensant {}."
+ASKTEMPANDTIME_NORESPONSE = "Je ne sais pas encore comment préparer le {}, mais je note et j'irais faire mes recherches."
 
 # --------------- App entry point -----------------
 
@@ -75,17 +76,24 @@ def intent_askTemperatureAndTime(request):
 
 def get_temptime_response(tea):
     """ get and return a random fact """
-    
-    name, temperature, time = data[tea]
+    if tea in data.keys():
+        name, temperature, time = data[tea]
 
-    return response(
-        speech_response_with_card(
-            ASKTEMPANDTIME_CARDTITLE.format(tea),
-            ASKTEMPANDTIME_MESSAGE.format(tea, temperature, time),
-            ASKTEMPANDTIME_CARDCONTENT.format(tea, temperature, time),
-            True
+        return response(
+            speech_response_with_card(
+                ASKTEMPANDTIME_CARDTITLE.format(tea),
+                ASKTEMPANDTIME_MESSAGE.format(tea, temperature, time),
+                ASKTEMPANDTIME_CARDCONTENT.format(tea, temperature, time),
+                True
+            )
         )
-    )
+    else:
+        return response(
+            speech_response(
+                ASKTEMPANDTIME_NORESPONSE.format(tea),
+                True
+            )
+        )
 
 def get_help_response():
     """ get and return the help string  """
