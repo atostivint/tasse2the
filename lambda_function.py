@@ -5,10 +5,14 @@ from __future__ import print_function
 # ----------------- French Data ! -------------------
 
 data = {
-    'the_noir': ("Thé noir", "100°C", "4 minutes"),
+    'the_noir': ("Thé noir", "90°C", "4 à 5 minutes"),
+    'the_noir_darjeeling_grand_cru': ("Thé noir Darjeeling Grand Cru", "85°C", "3 minutes 45 et 4 minutes maximum"),
     'the_vert': ("Thé vert","80°C", "1 à 3 minutes"),
-    'the_blanc': ("Thé blanc", "80°C", "2 à 5 minutes"),
-    'the_oolong': ("Thé oolong", "80°C", "2 à 3 minutes"),
+    'the_blanc': ("Thé blanc", "70°C", "5 à 10 minutes"),
+    'the_oolong': ("Thé oolong", "95°C", "5 à 7 minutes"),
+    'rooibos': ("Thé Rooibos", "100°C", "5 minutes"),
+    'infusion': ("Infusion", "100°C", "4 à 7 minutes"),
+    'pu_erh': ("Pu Erh", "95°C", "4 à 5 minutes"),
     'cafe': ("Café", "100°C", "3 minutes")
 }
 
@@ -22,7 +26,7 @@ FALLBACK_REPROMPT = "En qui puis-je vous aider ?"
 ASKTEMPANDTIME_MESSAGE = "Pour le {}, il vous faut chauffer de l'eau à {} puis laisser infuser {}."
 ASKTEMPANDTIME_CARDTITLE = "Teatime - Préparation de {}"
 ASKTEMPANDTIME_CARDCONTENT = "La préparation de {} demande de chauffer de l'eau à {} puis de faire infuser pensant {}."
-ASKTEMPANDTIME_NORESPONSE = "Je ne sais pas encore comment préparer le {}, mais je note et j'irais faire mes recherches."
+ASKTEMPANDTIME_NORESPONSE = "Je ne sais pas encore comment préparer cette boisson, mais je note et j'irais faire mes recherches."
 
 # --------------- App entry point -----------------
 
@@ -81,16 +85,16 @@ def get_temptime_response(tea):
 
         return response(
             speech_response_with_card(
-                ASKTEMPANDTIME_CARDTITLE.format(tea),
-                ASKTEMPANDTIME_MESSAGE.format(tea, temperature, time),
-                ASKTEMPANDTIME_CARDCONTENT.format(tea, temperature, time),
+                ASKTEMPANDTIME_CARDTITLE.format(name),
+                ASKTEMPANDTIME_MESSAGE.format(name, temperature, time),
+                ASKTEMPANDTIME_CARDCONTENT.format(name, temperature, time),
                 True
             )
         )
     else:
         return response(
             speech_response(
-                ASKTEMPANDTIME_NORESPONSE.format(tea),
+                ASKTEMPANDTIME_NORESPONSE,
                 True
             )
         )
