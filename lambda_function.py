@@ -56,7 +56,7 @@ FALLBACK_MESSAGE = "Malheureusement je peux juste vous dire quelle est la meille
 FALLBACK_REPROMPT = "En qui puis-je vous aider ?"
 ASKTEMPANDTIME_MESSAGE = "Pour {}{}, il vous faut chauffer de l'eau à {} puis laisser infuser {}."
 ASKTEMPANDTIME_CARDTITLE = "Préparation {}{}"
-ASKTEMPANDTIME_CARDCONTENT = "La préparation {}{} demande de chauffer de l'eau à {} puis de faire infuser pensant {}."
+ASKTEMPANDTIME_CARDCONTENT = "La préparation {}{} demande de chauffer de l'eau à {} puis de faire infuser pendant {}."
 ASKTEMPANDTIME_NORESPONSE = "Je ne sais pas encore comment préparer cette boisson, mais je note et j'irais faire mes recherches."
 
 # --------------- App entry point -----------------
@@ -211,6 +211,12 @@ def speech_response_with_card(title, output, cardcontent, endsession):
         'outputSpeech': {
             'type': 'PlainText',
             'text': output
+        },
+        'reprompt': {
+            'outputSpeech': {
+                'type': 'PlainText',
+                'text': output
+            }
         },
         'shouldEndSession': endsession
     }
