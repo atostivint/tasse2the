@@ -1,19 +1,51 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import print_function
+from enum import Enum
 
+class Genre(Enum):
+    FEMININ = 1
+    MASCULIN = 2
+
+class PremiereLettre(Enum):
+    VOYELLE = 1
+    CONSONNE = 2
+
+vowels = "aeiouy"
 # ----------------- French Data ! -------------------
 
 data = {
-    'the_noir': ("Thé noir", "90°C", "4 à 5 minutes"),
-    'the_noir_darjeeling_grand_cru': ("Thé noir Darjeeling Grand Cru", "85°C", "3 minutes 45 et 4 minutes maximum"),
-    'the_vert': ("Thé vert","80°C", "1 à 3 minutes"),
-    'the_blanc': ("Thé blanc", "70°C", "5 à 10 minutes"),
-    'the_oolong': ("Thé oolong", "95°C", "5 à 7 minutes"),
-    'rooibos': ("Thé Rooibos", "100°C", "5 minutes"),
-    'infusion': ("Infusion", "100°C", "4 à 7 minutes"),
-    'pu_erh': ("Pu Erh", "95°C", "4 à 5 minutes"),
-    'cafe': ("Café", "100°C", "3 minutes")
+    'the_noir': ("Thé noir", "90°C", "4 à 5 minutes", Genre.MASCULIN),
+    'the_noir_darjeeling_grand_cru': ("Thé noir Darjeeling Grand Cru", "85°C", "3 minutes 45 et 4 minutes maximum", Genre.MASCULIN),
+    'the_vert': ("Thé vert","80°C", "1 à 3 minutes", Genre.MASCULIN),
+    'the_blanc': ("Thé blanc", "70°C", "5 à 10 minutes", Genre.MASCULIN),
+    'the_oolong': ("Thé oolong", "95°C", "5 à 7 minutes", Genre.MASCULIN),
+    'rooibos': ("Thé Rooibos", "100°C", "5 minutes", Genre.MASCULIN),
+    'infusion': ("Infusion", "100°C", "4 à 7 minutes", Genre.FEMININ),
+    'pu_erh': ("Pu Erh", "95°C", "4 à 5 minutes", Genre.MASCULIN),
+    'cafe': ("Café", "100°C", "3 minutes", Genre.MASCULIN)
+}
+
+ARTICLE_PARTITIF = {
+    PremiereLettre.CONSONNE: {
+        Genre.FEMININ: "de la",
+        Genre.MASCULIN: "du"
+    },
+    PremiereLettre.VOYELLE: {
+        Genre.FEMININ: "de l'",
+        Genre.MASCULIN: "de l'"
+    }
+}
+
+ARTICLE_DEFINI = {
+    PremiereLettre.CONSONNE: {
+        Genre.FEMININ: "le",
+        Genre.MASCULIN: "la"
+    },
+    PremiereLettre.VOYELLE: {
+        Genre.FEMININ: "l'",
+        Genre.MASCULIN: "l'"
+    }
 }
 
 SKILL_NAME = "Tasse de thé"
@@ -24,8 +56,8 @@ STOP_MESSAGE = "Au revoir !"
 FALLBACK_MESSAGE = "Malheureusement je peux juste vous dire quelle est la meilleure température pour vos boissons chaudes. Pour quel boissons voulez vous la savoir ?"
 FALLBACK_REPROMPT = "En qui puis-je vous aider ?"
 ASKTEMPANDTIME_MESSAGE = "Pour le {}, il vous faut chauffer de l'eau à {} puis laisser infuser {}."
-ASKTEMPANDTIME_CARDTITLE = "Teatime - Préparation de {}"
-ASKTEMPANDTIME_CARDCONTENT = "La préparation de {} demande de chauffer de l'eau à {} puis de faire infuser pensant {}."
+ASKTEMPANDTIME_CARDTITLE = "Préparation {} {}"
+ASKTEMPANDTIME_CARDCONTENT = "La préparation {} {} demande de chauffer de l'eau à {} puis de faire infuser pensant {}."
 ASKTEMPANDTIME_NORESPONSE = "Je ne sais pas encore comment préparer cette boisson, mais je note et j'irais faire mes recherches."
 
 # --------------- App entry point -----------------
@@ -81,13 +113,18 @@ def intent_askTemperatureAndTime(request):
 def get_temptime_response(tea):
     """ get and return a random fact """
     if tea in data.keys():
-        name, temperature, time = data[tea]
+        name, temperature, time, genre = data[tea]
+
+        if name[0].lower() in vowels:
+            is_vowel = PremiereLettre.VOYELLE
+        else:
+            is_vowel = PremiereLettre.CONSONNE
 
         return response(
             speech_response_with_card(
-                ASKTEMPANDTIME_CARDTITLE.format(name),
+                ASKTEMPANDTIME_CARDTITLE.format(ARTICLE_PARTITIF[is_vowel][genre], name),
                 ASKTEMPANDTIME_MESSAGE.format(name, temperature, time),
-                ASKTEMPANDTIME_CARDCONTENT.format(name, temperature, time),
+                ASKTEMPANDTIME_CARDCONTENT.format(ARTICLE_DEFINI[is_vowel][genre], name, temperature, time),
                 True
             )
         )
