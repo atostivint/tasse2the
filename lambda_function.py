@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 
 from __future__ import print_function
-from enum import Enum
 
-class Genre(Enum):
+class Genre:
     FEMININ = 1
     MASCULIN = 2
 
-class PremiereLettre(Enum):
+class PremiereLettre:
     VOYELLE = 1
     CONSONNE = 2
 
@@ -28,8 +27,8 @@ data = {
 
 ARTICLE_PARTITIF = {
     PremiereLettre.CONSONNE: {
-        Genre.FEMININ: "de la",
-        Genre.MASCULIN: "du"
+        Genre.FEMININ: "de la ",
+        Genre.MASCULIN: "du "
     },
     PremiereLettre.VOYELLE: {
         Genre.FEMININ: "de l'",
@@ -39,8 +38,8 @@ ARTICLE_PARTITIF = {
 
 ARTICLE_DEFINI = {
     PremiereLettre.CONSONNE: {
-        Genre.FEMININ: "le",
-        Genre.MASCULIN: "la"
+        Genre.FEMININ: "la ",
+        Genre.MASCULIN: "le "
     },
     PremiereLettre.VOYELLE: {
         Genre.FEMININ: "l'",
@@ -55,9 +54,9 @@ HELP_REPROMPT = "En quoi puis-je vous aider ?"
 STOP_MESSAGE = "Au revoir !"
 FALLBACK_MESSAGE = "Malheureusement je peux juste vous dire quelle est la meilleure température pour vos boissons chaudes. Pour quel boissons voulez vous la savoir ?"
 FALLBACK_REPROMPT = "En qui puis-je vous aider ?"
-ASKTEMPANDTIME_MESSAGE = "Pour le {}, il vous faut chauffer de l'eau à {} puis laisser infuser {}."
-ASKTEMPANDTIME_CARDTITLE = "Préparation {} {}"
-ASKTEMPANDTIME_CARDCONTENT = "La préparation {} {} demande de chauffer de l'eau à {} puis de faire infuser pensant {}."
+ASKTEMPANDTIME_MESSAGE = "Pour {}{}, il vous faut chauffer de l'eau à {} puis laisser infuser {}."
+ASKTEMPANDTIME_CARDTITLE = "Préparation {}{}"
+ASKTEMPANDTIME_CARDCONTENT = "La préparation {}{} demande de chauffer de l'eau à {} puis de faire infuser pensant {}."
 ASKTEMPANDTIME_NORESPONSE = "Je ne sais pas encore comment préparer cette boisson, mais je note et j'irais faire mes recherches."
 
 # --------------- App entry point -----------------
@@ -122,9 +121,9 @@ def get_temptime_response(tea):
 
         return response(
             speech_response_with_card(
-                ASKTEMPANDTIME_CARDTITLE.format(ARTICLE_PARTITIF[is_vowel][genre], name),
-                ASKTEMPANDTIME_MESSAGE.format(name, temperature, time),
-                ASKTEMPANDTIME_CARDCONTENT.format(ARTICLE_DEFINI[is_vowel][genre], name, temperature, time),
+                ASKTEMPANDTIME_CARDTITLE.format(ARTICLE_PARTITIF[is_vowel][genre], name.lower()),
+                ASKTEMPANDTIME_MESSAGE.format(ARTICLE_DEFINI[is_vowel][genre], name, temperature, time),
+                ASKTEMPANDTIME_CARDCONTENT.format(ARTICLE_PARTITIF[is_vowel][genre], name.lower(), temperature, time),
                 True
             )
         )
