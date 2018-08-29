@@ -212,12 +212,6 @@ def speech_response_with_card(title, output, cardcontent, endsession):
             'type': 'PlainText',
             'text': output
         },
-        'reprompt': {
-            'outputSpeech': {
-                'type': 'PlainText',
-                'text': output
-            }
-        },
         'shouldEndSession': endsession
     }
 
