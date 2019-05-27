@@ -112,6 +112,7 @@ def intent_askTemperatureAndTime(request):
 def get_temptime_response(tea):
     """ get and return a random fact """
     if tea in data.keys():
+        print(tea)
         name, temperature, time, genre = data[tea]
 
         if name[0].lower() in vowels:
@@ -150,7 +151,7 @@ def get_stop_response():
     """ end the session, user wants to quit the game """
 
     speech_output = STOP_MESSAGE
-    return response(speech_response(speech_output, False))
+    return response(speech_response(speech_output, True))
 
 def get_fallback_response():
     """ end the session, user wants to quit the game """
