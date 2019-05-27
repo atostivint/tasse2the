@@ -53,12 +53,12 @@ WELCOME_MESSAGE = "Pour quel boisson vous souhaitez connaitre la température ?"
 HELP_REPROMPT = "En quoi puis-je vous aider ?"
 STOP_MESSAGE = "Au revoir !"
 FALLBACK_MESSAGE = "Malheureusement je peux juste vous dire quelle est la meilleure température pour vos boissons chaudes. Pour quel boissons voulez vous la savoir ?"
-FALLBACK_REPROMPT = "En qui puis-je vous aider ?"
+FALLBACK_REPROMPT = "En quoi puis-je vous aider ?"
 ASKTEMPANDTIME_MESSAGE = "Pour {}{}, il vous faut chauffer de l'eau à {} puis laisser infuser {}."
 ASKTEMPANDTIME_CARDTITLE = "Préparation {}{}"
 ASKTEMPANDTIME_CARDCONTENT = "La préparation {}{} demande de chauffer de l'eau à {} puis de faire infuser pendant {}."
-ASKTEMPANDTIME_NORESPONSE = "Je ne sais pas encore comment préparer cette boisson, mais je note et j'irais faire mes recherches."
-
+ASKTEMPANDTIME_NORESPONSE = "Je n'ai pas bien compris, ou bien je ne sais pas encore comment préparer cette boisson. Je note quand même et j'irais faire mes recherches."
+ASKTEMPANDTIME_NORECKO = "Je ne crois pas que ce soit le nom d'une boisson, je regarderais quand même de mon côté."
 # --------------- App entry point -----------------
 
 def lambda_handler(event, context):
@@ -107,12 +107,15 @@ def intent_askTemperatureAndTime(request):
 
     else:
         return response(
-            dialog_response(False))
+            speech_response(
+                ASKTEMPANDTIME_NORECKO,
+                True
+            )
+        )
 
 def get_temptime_response(tea):
     """ get and return a random fact """
     if tea in data.keys():
-        print(tea)
         name, temperature, time, genre = data[tea]
 
         if name[0].lower() in vowels:
