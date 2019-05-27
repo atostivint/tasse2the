@@ -50,6 +50,7 @@ ARTICLE_DEFINI = {
 SKILL_NAME = "Tasse de thé"
 HELP_MESSAGE = "Bonjour, vous pouvez me demander à quelle température ou pendant combien de temps laisser infuser votre thé ou café."
 WELCOME_MESSAGE = "Pour quel boisson vous souhaitez connaitre la température ?"
+WELCOME_REPROMPT = "Quelle boisson ?"
 HELP_REPROMPT = "En quoi puis-je vous aider ?"
 STOP_MESSAGE = "Au revoir !"
 FALLBACK_MESSAGE = "Malheureusement je peux juste vous dire quelle est la meilleure température pour vos boissons chaudes. Pour quel boissons voulez vous la savoir ?"
@@ -148,7 +149,7 @@ def get_help_response():
 def get_launch_response():
     """ get and return the help string  """
 
-    return response(speech_response_prompt(WELCOME_MESSAGE, WELCOME_MESSAGE, False))
+    return response(speech_response_prompt(WELCOME_MESSAGE, WELCOME_REPROMPT, False))
 
 def get_stop_response():
     """ end the session, user wants to quit the game """
